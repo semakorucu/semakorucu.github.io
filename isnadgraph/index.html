@@ -739,7 +739,8 @@ svg.addEventListener("keydown",e=>{const m={ArrowLeft:[40,0],ArrowRight:[-40,0],
 new ResizeObserver(()=>{if(state.view==="network"&&state.chart&&!state.selection)fit()}).observe(svg);
 function importRows(sheets,title){
   const warn=[];const recs=sheets.flatMap(rows=>recordsFromRows(rows,warn));
-  if(!recs.length){$("importStatus").textContent="Veri yüklenemedi. "+warn.join(" ");return}
+  recs.forEach(r=>{if(+r.sira!==1||r.rol)return;const k=turKind(r.rivayet_turu);if(k==="merfû"||k==="mevkûf")r.rol="sahabi"});
+  if(!recs.length){$("importStatus").textContent="Veri yüklenemedi. "+(warn.join(" ")||"Tabloda doldurulmuş satır bulunamadı; İsnad sütununu doldurduğunuzdan emin olun.");return}
   install(makeProject(recs,title),false);if(warn.length)$("importStatus").textContent+=" "+warn.join(" ");
 }
 const pad3=n=>String(n).padStart(3,"0");
