@@ -208,3 +208,26 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 })();
+
+// ---- Telefonda açılır menü ----
+(function () {
+  var header = document.querySelector('.site-header');
+  var nav = header && header.querySelector('.nav');
+  var brand = nav && nav.querySelector('.brand');
+  if (!brand) return;
+  var openTxt = header.getAttribute('data-open') || 'Menüyü aç';
+  var closeTxt = header.getAttribute('data-close') || 'Menüyü kapat';
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'nav-toggle';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', openTxt);
+  btn.innerHTML = '<span aria-hidden="true"></span>';
+  brand.insertAdjacentElement('afterend', btn);
+  function set(open) {
+    header.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? closeTxt : openTxt);
+  }
+  btn.addEventListener('click', function () { set(!header.classList.contains('nav-open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  Array.prototype.forEach.call(nav.querySelectorAll('.menu a'), function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
